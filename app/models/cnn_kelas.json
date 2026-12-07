@@ -1,0 +1,35 @@
+{
+  "dibuat_oleh": "Mufid (Kelompok 5)",
+  "tensorflow_version": "2.22.0",
+  "file_model": "cnn.keras",
+  "kelas": [
+    "Person",
+    "Car",
+    "Motorcycle",
+    "Traffic Cone",
+    "Manhole",
+    "Tree"
+  ],
+  "label_id": [
+    "Orang",
+    "Mobil",
+    "Sepeda motor",
+    "Kerucut lalu lintas",
+    "Lubang got (manhole)",
+    "Pohon"
+  ],
+  "input": {
+    "ukuran": [
+      64,
+      64,
+      3
+    ],
+    "urutan_warna": "RGB",
+    "skala": "piksel / 255.0 (rentang 0-1)",
+    "praproses": "crop persegi berpusat pada objek, lalu resize ke 64x64 (cv2.INTER_AREA)"
+  },
+  "cara_pakai": "probs = model.predict(x[None]); kelas = kelas[probs.argmax()]",
+  "arsitektur": "2 blok Conv2D+MaxPool, Dropout 0.25 setelah tiap blok, Dense 64, Dropout 0.5",
+  "akurasi_test": 0.8696,
+  "catatan": "Truk, bus, dan objek lain di luar 6 kelas akan dipaksa masuk ke salah satu kelas; tampilkan tingkat keyakinan."
+}
