@@ -1,58 +1,62 @@
 # JalanAman
 
-Sistem cerdas keselamatan jalan: empat model machine learning dari data kecelakaan dan foto rintangan, dikemas dalam satu aplikasi Streamlit.
+Bahasa Indonesia: [README.id.md](README.id.md)
 
-## Tentang
+A road safety project: four machine learning models built from crash records and photos of road obstacles, packaged in one Streamlit app.
 
-JalanAman adalah proyek latihan yang dibuat oleh Mufid. Strukturnya mengikuti soal UAS take home mata kuliah Machine Learning (AIC01) di Universitas Bunda Mulia: pemilihan dataset, klasifikasi, clustering, aturan asosiasi, CNN, dan satu aplikasi demo. Semua analisis ada di satu notebook, [jalanaman.ipynb](jalanaman.ipynb). Proyek saudaranya adalah [JalanKu](https://github.com/MufidJK/jalanku).
+## About
 
-## Yang bisa dilakukan
+JalanAman is a practice project by Mufid. Its structure follows the take home final exam for the Machine Learning course (AIC01) at Universitas Bunda Mulia: choosing a dataset, classification, clustering, association rules, a CNN, and a demo app. All of the analysis lives in one notebook, [jalanaman.ipynb](jalanaman.ipynb), organized by exam question (Soal 1 to 8). Its sister project is [JalanKu](https://github.com/MufidJK/jalanku).
 
-- **Klasifikasi:** memprediksi apakah sebuah kecelakaan termasuk Berat atau Ringan dari kondisi jalan dan waktu (SVM RBF vs MLP).
-- **Clustering:** mengelompokkan kendaraan yang terlibat kecelakaan menurut usia pengemudi, usia kendaraan, dan kapasitas mesin (K-Means vs Agglomerative Ward).
-- **Aturan asosiasi:** mencari kombinasi kondisi yang sering muncul bersama dalam kecelakaan (FP-Growth, dicek silang dengan Apriori).
-- **CNN:** mengenali 6 jenis rintangan jalan dari foto (CNN vs SVM vs MLP).
-- **Aplikasi Streamlit:** tiga tab yang memakai keempat model di atas: prediksi risiko dan segmen pengemudi, kombinasi faktor, dan pengenalan rintangan.
+The app UI and the explanations in the notebook are in Indonesian. Class and segment names below are kept as they appear in the app, with a translation where needed.
 
-## Tangkapan layar
+## What it does
 
-Tab "Prediksi risiko & segmen" setelah formulir diisi (desa, 60 mph, malam akhir pekan, motor 125 cc):
+- **Classification:** predicts whether a crash is Berat (severe) or Ringan (minor) from road conditions and time (RBF SVM vs MLP).
+- **Clustering:** groups the vehicles involved in crashes by driver age, vehicle age, and engine size (K-Means vs Agglomerative Ward).
+- **Association rules:** finds combinations of conditions that often appear together in crashes (FP-Growth, cross checked with Apriori).
+- **CNN:** recognizes 6 types of road obstacles from photos (CNN vs SVM vs MLP).
+- **Streamlit app:** three tabs that use all four models: risk prediction and driver segment, factor combinations, and obstacle recognition.
 
-![Tab Prediksi risiko & segmen](docs/screenshots/tab1.png)
+## Screenshots
 
-Tab "Kombinasi faktor" dengan pilihan Area: Desa dan Cahaya: Gelap tanpa lampu:
+The "Prediksi risiko & segmen" (risk prediction and segment) tab after filling in the form (rural area, 60 mph, weekend night, 125 cc motorcycle):
 
-![Tab Kombinasi faktor](docs/screenshots/tab2.png)
+![Risk prediction and segment tab](docs/screenshots/tab1.png)
 
-Tab "Kenali rintangan" setelah mengunggah foto mobil:
+The "Kombinasi faktor" (factor combinations) tab with Area: Desa (rural) and Cahaya: Gelap tanpa lampu (dark, no street lights) selected:
 
-![Tab Kenali rintangan](docs/screenshots/tab3.png)
+![Factor combinations tab](docs/screenshots/tab2.png)
 
-## Hasil utama
+The "Kenali rintangan" (recognize obstacle) tab after uploading a photo of a car:
 
-Semua angka diambil dari output [jalanaman.ipynb](jalanaman.ipynb) (seed 5).
+![Recognize obstacle tab](docs/screenshots/tab3.png)
 
-| Bagian | Hasil |
+## Key results
+
+All numbers come from the output of [jalanaman.ipynb](jalanaman.ipynb) (seed 5).
+
+| Part | Result |
 |---|---|
-| Klasifikasi | SVM RBF terpilih: F1 kelas Berat 0,3875 dan recall Berat 0,5734 di 2.000 data test. |
-| Kebocoran target | Dengan kolom yang bocor (misalnya keparahan hasil penyesuaian DfT), F1 Berat 0,9970. Tanpa kolom itu, F1 turun ke 0,3897. Skor 0,997 itu palsu. |
-| Clustering | K = 4. Segmen "Pengemudi senior" punya porsi kecelakaan Berat tertinggi, 27,45%, dibanding rata-rata 25,23%. |
-| Aturan asosiasi | 8.197 aturan (min_support 0,01, confidence ≥ 0,2). Aturan terkuat menuju Berat: `Batas: 60 mph + Hari: Akhir pekan → Keparahan: Berat`, lift 1,61 (1.435 kecelakaan). |
-| CNN | Akurasi test 0,8696 (SVM 0,7948, MLP 0,6590). Saat gambar digeser 2 px, CNN hanya turun ke 0,8641, sedangkan SVM turun ke 0,7554 dan MLP ke 0,6141. |
+| Classification | RBF SVM was chosen: F1 for the Berat class 0.3875 and Berat recall 0.5734 on 2,000 test rows. |
+| Target leakage | With leaky columns included (for example the DfT adjusted severity), Berat F1 is 0.9970. Without them, F1 drops to 0.3897. The 0.997 score is not real. |
+| Clustering | K = 4. The "Pengemudi senior" (senior drivers) segment has the highest share of Berat crashes, 27.45%, against an average of 25.23%. |
+| Association rules | 8,197 rules (min_support 0.01, confidence ≥ 0.2). The strongest rule leading to Berat: `Batas: 60 mph + Hari: Akhir pekan → Keparahan: Berat` (speed limit 60 mph + weekend → severe), lift 1.61 (1,435 crashes). |
+| CNN | Test accuracy 0.8696 (SVM 0.7948, MLP 0.6590). When images are shifted by 2 px, the CNN only drops to 0.8641, while the SVM drops to 0.7554 and the MLP to 0.6141. |
 
-## Data dan lisensi
+## Data and licenses
 
-- **STATS19 2024** (Collisions dan Vehicles), Department for Transport, Pemerintah Inggris: [Road Safety Data](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data). Contains public sector information licensed under the Open Government Licence v3.0. Teks lisensinya ada di [nationalarchives.gov.uk](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Notebook mengunduh file ini otomatis ke `data/`.
-- **ROD-Dataset** (Abtin Zandi dkk., [Kaggle](https://www.kaggle.com/datasets/abtinzandi/obstacle-detection-dataset)), lisensi MIT. Sebagian gambarnya berasal dari Roboflow Universe dengan lisensi masing-masing (daftarnya di `citations.txt` dalam dataset).
-- File crop `data/rod_crops_64.npz` tidak ada di repo. Notebook membangunnya ulang dari ROD (langkah unduhnya ada di Soal 5).
+- **STATS19 2024** (Collisions and Vehicles), Department for Transport, UK Government: [Road Safety Data](https://www.gov.uk/government/statistical-data-sets/road-safety-open-data). Contains public sector information licensed under the Open Government Licence v3.0. The license text is at [nationalarchives.gov.uk](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). The notebook downloads these files to `data/` automatically.
+- **ROD-Dataset** (Abtin Zandi et al., [Kaggle](https://www.kaggle.com/datasets/abtinzandi/obstacle-detection-dataset)), MIT license. Some of its images come from Roboflow Universe under their own licenses (listed in `citations.txt` inside the dataset).
+- The crop file `data/rod_crops_64.npz` is not in the repo. The notebook rebuilds it from ROD (the download steps are in Soal 5).
 
-Lisensi MIT di [LICENSE](LICENSE) hanya berlaku untuk kode di repo ini. Dataset tetap memakai lisensinya sendiri.
+The MIT license in [LICENSE](LICENSE) covers only the code in this repo. The datasets keep their own licenses.
 
-## Cara menjalankan
+## How to run
 
-Butuh Python 3.12. Semua perintah dijalankan di PowerShell (Windows) dari folder utama repo.
+You need Python 3.12. All commands are run in PowerShell (Windows) from the repo root.
 
-**Notebook** (memakai `requirements.txt` di folder utama):
+**Notebook** (uses `requirements.txt` in the repo root):
 
 ```powershell
 python -m venv venv
@@ -61,7 +65,7 @@ pip install -r requirements.txt
 jupyter lab jalanaman.ipynb
 ```
 
-**Aplikasi** (memakai `app/requirements.txt`, model sudah tersedia di `app/models/`):
+**App** (uses `app/requirements.txt`; the models are already in `app/models/`):
 
 ```powershell
 python -m venv venv-app
@@ -70,31 +74,35 @@ pip install -r app/requirements.txt
 streamlit run app/app.py
 ```
 
-Browser akan terbuka di `http://localhost:8501`. Jika PowerShell menolak `Activate.ps1`, jalankan dulu `Set-ExecutionPolicy -Scope Process Bypass`. Rincian aplikasi dan uji cepatnya ada di [app/README.md](app/README.md).
+The browser opens at `http://localhost:8501`. If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope Process Bypass` first. App details and its quick tests are in [app/README.md](app/README.md) (in Indonesian).
 
-## Struktur folder
+## Folder structure
 
 ```
-jalanaman.ipynb      notebook utama (Soal 1-8)
-app/                 aplikasi Streamlit
-  app.py             antarmuka
-  inti.py            memuat model dan membuat prediksi
-  models/            model tersimpan (SVM, K-Means, aturan, CNN)
-  tests/             uji cepat tanpa browser
-  requirements.txt   paket untuk aplikasi
-docs/screenshots/    tangkapan layar aplikasi
-data/                dataset (tidak ada di repo)
-requirements.txt     paket untuk menjalankan ulang notebook
-LICENSE              lisensi MIT untuk kode
+jalanaman.ipynb      main notebook (Soal 1-8)
+app/                 Streamlit app
+  app.py             user interface
+  inti.py            loads the models and makes predictions
+  models/            saved models (SVM, K-Means, rules, CNN)
+  tests/             quick tests that run without a browser
+  requirements.txt   packages for the app
+docs/screenshots/    app screenshots
+data/                datasets (not in the repo)
+requirements.txt     packages for rerunning the notebook
+LICENSE              MIT license for the code
 ```
 
-## Keterbatasan
+## Limitations
 
-- Prediksi keparahan masih lemah. Precision Berat hanya 0,29, jadi sekitar 7 dari 10 peringatan Berat salah. Faktor yang paling menentukan, seperti kecepatan aktual atau sabuk pengaman, tidak ada di data. Model ini hanya cocok untuk penyaringan awal.
-- Datanya dari Inggris tahun 2024 dan hanya mencakup kecelakaan dengan korban yang dilaporkan ke polisi. Hasilnya belum tentu berlaku di Indonesia.
-- Selisih porsi Berat antar klaster kecil (23,45% sampai 27,45%), dan aturan asosiasi hanya menggambarkan kondisi di antara kecelakaan, bukan peluang terjadinya kecelakaan.
-- CNN hanya mengenal 6 kelas tanpa kelas "lainnya", jadi truk atau bus akan dipaksa masuk ke salah satu kelas. Model juga masih overfit (akurasi train 0,9857, validasi 0,8667).
+- Severity prediction is still weak. Berat precision is only 0.29, so about 7 out of 10 Berat warnings are wrong. The factors that matter most, such as actual speed or seat belt use, are not in the data. The model is only suitable for a first screening.
+- The data is from the UK in 2024 and only covers crashes with casualties that were reported to the police. The results may not hold in Indonesia.
+- The difference in Berat share between clusters is small (23.45% to 27.45%), and the association rules only describe conditions among crashes, not the chance that a crash happens.
+- The CNN only knows 6 classes and has no "other" class, so a truck or a bus will be forced into one of them. The model also still overfits (train accuracy 0.9857, validation 0.8667).
 
-## Penggunaan AI
+## AI use
 
-Sebagian besar kode dan draf teks di repo ini ditulis oleh Claude Code (Anthropic) dari prompt Mufid. Mufid yang menentukan tema dan dataset, memilih model akhir dan parameter penting (misalnya SVM, K = 4, min_support 0,01, CNN dengan dropout), dan meninjau setiap langkah sebelum lanjut. Rinciannya per bagian ada di Soal 8 dalam notebook.
+Most of the code and draft text in this repo was written by Claude Code (Anthropic) from Mufid's prompts. Mufid chose the theme and datasets, picked the final models and key parameters (for example SVM, K = 4, min_support 0.01, a CNN with dropout), and reviewed each step before moving on. A breakdown per section is in Soal 8 of the notebook.
+
+## License
+
+The code is released under the MIT license, see [LICENSE](LICENSE). The datasets keep their own licenses, as described in [Data and licenses](#data-and-licenses).
