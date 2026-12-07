@@ -17,7 +17,18 @@ Semuanya dikemas dalam satu aplikasi Streamlit.
 AIC01_UAS_Template_Jawaban.ipynb   notebook jawaban final
 notebooks/                          notebook kerja tiap anggota
 data/                               dataset (tidak di-commit, lihat kode unduh di notebook)
-app/                                aplikasi Streamlit, model tersimpan, requirements.txt
+app/                                aplikasi Streamlit (app.py), model tersimpan (models/), app/requirements.txt
+requirements.txt                    paket untuk menjalankan ulang notebook
 ```
 
-Cara menjalankan aplikasi akan ditulis di `app/README.md`.
+## Dua file requirements
+
+- `requirements.txt` (folder utama): semua paket untuk **menjalankan ulang notebook** Soal 2–5 (`pip install -r requirements.txt`).
+- `app/requirements.txt`: paket untuk **menjalankan aplikasi** saja (Streamlit, scikit-learn, TensorFlow, dll., dengan versi yang sama).
+
+Cara menjalankan aplikasi ada di [app/README.md](app/README.md). Singkatnya, dari folder utama:
+
+```powershell
+pip install -r app/requirements.txt
+streamlit run app/app.py
+```

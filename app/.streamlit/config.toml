@@ -1,0 +1,22 @@
+# Tema JalanAman: kuning ubin pemandu (tactile paving) + hitam. Saudara tema JalanKu.
+[theme]
+base = "light"
+primaryColor = "#141414"            # tombol hitam, label putih terbaca jelas
+backgroundColor = "#FFFDF4"         # putih hangat
+secondaryBackgroundColor = "#FFF1B8" # kuning muda untuk input dan kartu
+textColor = "#141414"
+borderColor = "#D9B300"
+linkColor = "#7A5A00"
+yellowColor = "#F5C400"
+baseRadius = "small"
+font = "sans-serif"
+headingFontWeights = [800, 700, 700, 600, 600, 600]
+chartCategoricalColors = ["#F5C400", "#141414", "#8A8A8A", "#B91C1C", "#7A5A00"]
+dataframeHeaderBackgroundColor = "#141414"
+dataframeHeaderTextColor = "#F5C400"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
