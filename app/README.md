@@ -1,7 +1,7 @@
 # Aplikasi JalanAman (Soal 6)
 
-Aplikasi Streamlit yang menggabungkan hasil Soal 2–5: prediksi risiko kecelakaan berat, segmen pengemudi,
-kombinasi faktor kecelakaan, dan pengenalan rintangan dari foto. Kelompok 5 (Mufid, Nicksen, Kenzu).
+Aplikasi Streamlit yang menggabungkan hasil Soal 2-5 di [jalanaman.ipynb](../jalanaman.ipynb): prediksi risiko
+kecelakaan berat, segmen pengemudi, kombinasi faktor kecelakaan, dan pengenalan rintangan dari foto. Dibuat oleh Mufid.
 
 Data: kecelakaan lalu lintas Inggris STATS19 2024 dan ROD-Dataset. Ini prototipe akademik, bukan alat resmi.
 

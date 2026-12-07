@@ -1,4 +1,4 @@
-"""JalanAman: aplikasi demo Soal 6 (UAS AIC01 Machine Learning, Kelompok 5).
+"""JalanAman: aplikasi demo yang menggabungkan model Soal 2-5 di jalanaman.ipynb.
 
 Jalankan dari folder repo:  streamlit run app/app.py
 Model dibaca dari app/models/ (path relatif terhadap file ini, lihat inti.py).
@@ -9,7 +9,7 @@ from PIL import UnidentifiedImageError
 
 import inti
 
-st.set_page_config(page_title="JalanAman – keselamatan jalan", page_icon=":material/traffic:",
+st.set_page_config(page_title="JalanAman: keselamatan jalan", page_icon=":material/traffic:",
                    layout="wide")
 
 
@@ -57,7 +57,7 @@ def angka(x, desimal=2):
 
 # ================================================================ kepala halaman
 st.title("JalanAman")
-st.subheader("Sistem cerdas keselamatan jalan — Kelompok 5", anchor=False)
+st.subheader("Sistem cerdas keselamatan jalan", anchor=False)
 with st.container(horizontal=True, vertical_alignment="center"):
     st.badge("Prototipe akademik", icon=":material/school:", color="yellow")
     st.caption("Data: kecelakaan lalu lintas Inggris STATS19 2024 dan foto rintangan ROD. "
@@ -113,15 +113,15 @@ with tab1:
                 st.markdown("#### :material/person: Pengemudi & kendaraan")
                 k1, k2, k3 = st.columns(3)
                 usia = k1.number_input(
-                    f"Usia pengemudi (tahun, {batas['age_of_driver'][0]}–{batas['age_of_driver'][1]})",
+                    f"Usia pengemudi (tahun, {batas['age_of_driver'][0]}-{batas['age_of_driver'][1]})",
                     min_value=batas["age_of_driver"][0], max_value=batas["age_of_driver"][1],
                     value=None, step=1, placeholder="contoh: 35", key="in_usia")
                 umur_kend = k2.number_input(
-                    f"Usia kendaraan (tahun, {batas['age_of_vehicle'][0]}–{batas['age_of_vehicle'][1]})",
+                    f"Usia kendaraan (tahun, {batas['age_of_vehicle'][0]}-{batas['age_of_vehicle'][1]})",
                     min_value=batas["age_of_vehicle"][0], max_value=batas["age_of_vehicle"][1],
                     value=None, step=1, placeholder="contoh: 5", key="in_umur_kend")
                 cc = k3.number_input(
-                    f"Kapasitas mesin (cc, {batas['engine_capacity_cc'][0]}–{batas['engine_capacity_cc'][1]:,})",
+                    f"Kapasitas mesin (cc, {batas['engine_capacity_cc'][0]}-{batas['engine_capacity_cc'][1]:,})",
                     min_value=batas["engine_capacity_cc"][0], max_value=batas["engine_capacity_cc"][1],
                     value=None, step=50, placeholder="contoh: 1500 (mobil) / 125 (motor)",
                     key="in_cc")
@@ -296,10 +296,10 @@ with tab2:
         with st.container(border=True):
             st.markdown("##### :material/inventory_2: Rekomendasi paket penanganan")
             st.markdown(
-                "- Paket 1 – Penerangan jalan desa: kecelakaan di jalan desa yang gelap tanpa lampu 1,41 kali "
+                "- Paket 1 (penerangan jalan desa): kecelakaan di jalan desa yang gelap tanpa lampu 1,41 kali "
                 "lebih sering berakhir berat dibanding rata-rata (support 1,8%, confidence 35,1%). Aksi: lampu "
                 "jalan, marka reflektif, rambu peringatan.\n"
-                "- Paket 2 – Patroli akhir pekan di jalan 60 mph: kecelakaan di jalan 60 mph saat akhir pekan "
+                "- Paket 2 (patroli akhir pekan di jalan 60 mph): kecelakaan di jalan 60 mph saat akhir pekan "
                 "berakhir berat 40% (lift 1,61; 1.435 kecelakaan). Aksi: penegakan batas kecepatan dan patroli "
                 "akhir pekan.")
 

@@ -1,6 +1,6 @@
 """Logika JalanAman tanpa Streamlit: memuat model dan membuat prediksi.
 
-Dipakai oleh app.py dan oleh tests/uji_model.py (Kelompok 5, Mufid).
+Dipakai oleh app.py dan oleh tests/uji_model.py (Mufid).
 Semua path relatif terhadap folder file ini, jadi aplikasi bisa dijalankan dari folder mana pun.
 """
 from __future__ import annotations

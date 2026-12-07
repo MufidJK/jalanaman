@@ -1,4 +1,4 @@
-"""Uji cepat semua model JalanAman (tanpa Streamlit). Kelompok 5, Mufid.
+"""Uji cepat semua model JalanAman (tanpa Streamlit). Mufid.
 
 Jalankan dari folder repo:   python app/tests/uji_model.py [folder_foto_demo]
 Memuat setiap model di app/models/ dan menjalankan satu atau lebih prediksi per tab.

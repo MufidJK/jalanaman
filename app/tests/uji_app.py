@@ -1,4 +1,4 @@
-"""Uji antarmuka JalanAman dengan streamlit.testing (tanpa browser). Kelompok 5, Mufid.
+"""Uji antarmuka JalanAman dengan streamlit.testing (tanpa browser). Mufid.
 
 Jalankan dari folder repo:   python app/tests/uji_app.py [foto.jpg]
 """
